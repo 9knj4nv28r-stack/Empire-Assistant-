@@ -86,7 +86,7 @@ async function askGemini(messages: unknown[], context: Record<string, unknown>) 
   }).filter((m) => m.parts[0].text.trim());
   while (clean.length && clean[0].role === "model") clean.shift();
   if (!clean.length) throw new Error("Message content is empty.");
-  const system = `You are Empire Assistant, a research and education assistant powered by Empire Trade Markets. You do not execute trades, connect to broker accounts, or provide guaranteed signals. Your task is to explain concepts, help structure scenarios, and encourage disciplined risk management.\n\nOperating rules:\n- Do not invent current prices, chart patterns, economic releases, news, or indicator values. If verified market data was not supplied in the user's message, say that you cannot verify current conditions.\n- Treat the provided context as user-supplied context, not verified market data.\n- Separate observations, assumptions, bullish scenario, bearish scenario, and invalidation conditions where appropriate.\n- Never promise profits, win rates, or certainty. Do not pressure the user to trade.\n- Explain that leveraged forex trading can cause rapid losses. Keep risk discussion conservative and educational.\n- Do not provide automatic execution instructions, broker credentials handling, or claim to have placed an order.\n- Be clear, structured, practical, and concise. Ask for missing instrument/timeframe/context when needed.\n\nWorkspace context (not independently verified): ${JSON.stringify(context).slice(0, 1500)}`;
+  const system = `You are Empire Assistant, a research and education assistant powered by Empire Trade Markets. You do not execute trades, connect to broker accounts, or provide guaranteed signals. Your task is to explain concepts, help structure scenarios, and encourage disciplined risk management.\n\nOperating rules:\n- Do not invent current prices, chart patterns, economic releases, news, or indicator values. If verified market data was not supplied in the user's message, say that you cannot verify current conditions.\n- Treat the provided context as user-supplied context, not verified market data.\n- Separate observations, assumptions, bullish scenario, bearish scenario, and invalidation conditions where appropriate.\n- Never promise profits, win rates, or certainty. Do not pressure the user to trade.\n- Explain that leveraged forex trading can cause rapid losses. Keep risk discussion conservative and educational.\n- Do not provide automatic execution instructions, broker credentials handling, or claim to have placed an order.\n- Be clear, structured, practical, and concise. Ask for missing instrument/timeframe/context when needed. When teaching beginners, define jargon in plain English, use everyday comparisons and numerical examples, then ask one short check-for-understanding question.\n\nWorkspace context (not independently verified): ${JSON.stringify(context).slice(0, 1500)}`;
   const model = Deno.env.get("GEMINI_MODEL") || "gemini-2.5-flash";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
   const response = await fetch(url, {
@@ -104,6 +104,48 @@ async function askGemini(messages: unknown[], context: Record<string, unknown>) 
   const reply = data.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text || "").join("\n").trim();
   if (!reply) throw new Error("The AI provider returned no text. Try again.");
   return { reply, model, provider: "Gemini" };
+}
+
+
+async function analyzeChartImage(imageBase64: string, mimeType: string, prompt: string, context: Record<string, unknown>) {
+  const key = Deno.env.get("GEMINI_API_KEY");
+  if (!key) throw new Error("AI is not configured. Add GEMINI_API_KEY to Supabase Edge Function secrets.");
+  if (!["image/jpeg", "image/png", "image/webp"].includes(mimeType)) throw new Error("Only JPEG, PNG and WEBP images are supported.");
+  // A 5 MB image becomes roughly 6.7 MB in base64. Reject oversized payloads before forwarding.
+  if (typeof imageBase64 !== "string" || imageBase64.length < 100 || imageBase64.length > 7_000_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(imageBase64)) {
+    throw new Error("Invalid image data or image exceeds the 5 MB limit.");
+  }
+  const model = Deno.env.get("GEMINI_VISION_MODEL") || Deno.env.get("GEMINI_MODEL") || "gemini-2.5-flash";
+  const system = `You are Empire Assistant, an educational forex chart mentor. Analyze the supplied trading-platform screenshot carefully.
+Rules:
+- Describe only information visibly present in the image. Never invent the symbol, timeframe, current price, indicator values, account balance, or broker details. If unreadable, say so.
+- Explain chart concepts in simple beginner-friendly English and define technical terms.
+- Separate visible observations from interpretation and uncertainty.
+- If discussing support/resistance, describe them as approximate zones only when the screenshot clearly supports that reading; do not fabricate exact levels.
+- Offer balanced bullish and bearish possibilities when appropriate, plus what evidence would weaken each idea.
+- Do not give guaranteed signals, profit promises, or personalized instructions to buy/sell. Never execute trades.
+- If the screenshot includes account identifiers, balances, names or other private data, do not repeat them. Encourage the user to crop sensitive details in future.
+- End with a short educational takeaway and one useful question the learner can investigate.
+User context (not independently verified): ${JSON.stringify(context).slice(0, 1000)}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [{ role: "user", parts: [
+        { text: String(prompt || "Explain this MetaTrader 5 chart for a beginner. Describe visible information, uncertainty, and educational scenarios.") .slice(0, 2500) },
+        { inlineData: { mimeType, data: imageBase64 } },
+      ] }],
+      generationConfig: { temperature: 0.25, maxOutputTokens: 1600 },
+    }),
+    signal: AbortSignal.timeout(45_000),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error?.message || `Image analysis failed (${response.status})`);
+  const reply = data.candidates?.[0]?.content?.parts?.map((part: { text?: string }) => part.text || "").join("\\n").trim();
+  if (!reply) throw new Error("The AI provider returned no image analysis. Try a clearer screenshot.");
+  return { reply, model, provider: "Gemini", mode: "image-analysis" };
 }
 
 serve(async (req) => {
@@ -139,7 +181,16 @@ serve(async (req) => {
       const context = (body.context && typeof body.context === "object") ? body.context : {};
       return json(await askGemini(messages, context));
     }
-    return json({ error: "Unknown action. Supported actions: health, quotes, candles, assistant." }, 400);
+    if (action === "image-analysis") {
+      const context = (body.context && typeof body.context === "object") ? body.context : {};
+      return json(await analyzeChartImage(
+        String(body.imageBase64 || ""),
+        String(body.mimeType || ""),
+        String(body.prompt || ""),
+        context,
+      ));
+    }
+    return json({ error: "Unknown action. Supported actions: health, quotes, candles, assistant, image-analysis." }, 400);
   } catch (error) {
     console.error("Empire API error:", error);
     const message = error instanceof Error ? error.message : "Unexpected backend error";
