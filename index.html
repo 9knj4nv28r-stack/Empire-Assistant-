@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#081321"><meta name="description" content="Empire Assistant — professional market intelligence and manual trading workspace, powered by Empire Trade Markets.">
+  <meta name="theme-color" content="#ffffff"><meta name="description" content="Empire Assistant — professional market intelligence and manual trading workspace, powered by Empire Trade Markets.">
   <title>Empire Assistant | Empire Trade Markets</title>
   <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/apple-touch-icon.png"><link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,12 +13,117 @@
     @media(max-width:1050px){.app{grid-template-columns:210px minmax(0,1fr)}.content{padding:22px 19px}.topbar{padding:0 19px}.stats{grid-template-columns:repeat(2,1fr)}.overview-grid{grid-template-columns:1fr}.assistant-layout{grid-template-columns:1fr}}
     @media(max-width:720px){.app{display:block}.sidebar{position:fixed;left:-270px;top:0;width:250px;transition:left .25s;box-shadow:var(--shadow)}.sidebar.open{left:0}.mobile-menu{display:inline-flex}.topbar{height:62px;padding:0 13px}.market-state{display:none}.content{padding:18px 12px 35px}.page-title{font-size:22px}.page-head{align-items:flex-start}.date-chip{display:none}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:19px}.stat-label{font-size:10px}.two-col,.settings-grid{grid-template-columns:1fr}.panel-head{padding:13px}.panel-body{padding:14px}.chart-wrap{height:250px}.chart-panel{min-height:360px}.form-grid{grid-template-columns:1fr 1fr}.assistant-layout{gap:10px}.chat-panel{min-height:520px}.chat-messages{max-height:400px;padding:13px}.message{max-width:95%}.crumb{font-size:10px}.avatar{width:30px;height:30px}}
     @media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.top-actions{gap:6px}.icon-btn{padding:8px}}
+
+    /* EMPIRE TRADE MARKETS — light brand refresh */
+    :root{
+      color-scheme:light;
+      --bg:#f4f5f7;--panel:#ffffff;--panel2:#f8f9fb;--line:#e1e4e8;
+      --muted:#68717d;--text:#17191d;--gold:#c92332;--gold2:#b51e2b;
+      --blue:#315f91;--green:#168451;--red:#c92332;--radius:15px;
+      --shadow:0 8px 26px rgba(24,30,38,.07)
+    }
+    body{background:#f4f5f7;color:var(--text)}
+    .sidebar{background:#fff;border-right:1px solid #e1e4e8}
+    .brand{padding:0 7px}
+    .brand-mark{width:48px;height:48px;object-fit:contain;border-radius:50%;background:#fff;box-shadow:none;display:block}
+    .brand-name{color:#17191d}
+    .brand-sub{color:#777f89}
+    .nav-label{color:#8a929d}
+    .nav button{color:#515a66}
+    .nav button:hover,.nav button.active{background:#fff0f1;color:#b51e2b}
+    .nav button.active{box-shadow:inset 3px 0 #c92332}
+    .connection-card{background:#fafafa;border-color:#e1e4e8}
+    .connection-card p{color:#68717d}
+    .topbar{background:rgba(255,255,255,.94);border-color:#e1e4e8}
+    .crumb{color:#68717d}.crumb strong{color:#17191d}
+    .icon-btn,.ghost-btn{background:#fff;border-color:#dfe3e8;color:#424b56}
+    .icon-btn:hover,.ghost-btn:hover{border-color:#c92332;color:#b51e2b}
+    .avatar{background:#fcebed;color:#b51e2b}
+    .eyebrow{color:#b51e2b}
+    .date-chip{color:#59616c;border-color:#dfe3e8}
+    .panel{background:#fff;border-color:#e1e4e8;box-shadow:var(--shadow)}
+    .panel-head{border-color:#e8eaee}
+    .stat-label,.stat-foot,.panel-sub,.muted{color:#68717d}
+    .stat-value{color:#17191d}
+    .gold{color:#b51e2b}
+    .positive{color:#168451!important}.negative{color:#c92332!important}
+    .watch-row{border-color:#eceef1}
+    .tag{background:#e8f5ee;color:#168451}
+    .tag.red{background:#fcebed;color:#b51e2b}
+    .tag.gold{background:#fff0f1;color:#b51e2b}
+    th,td{border-color:#eceef1}
+    th{color:#7a838e}td{color:#343a42}
+    tbody tr:hover{background:#fafbfc}
+    .action-btn{border-color:#dfe3e8;background:#fff;color:#424b56}
+    .action-btn:hover{border-color:#c92332;color:#b51e2b}
+    .primary{background:#c92332;color:#fff;box-shadow:0 5px 14px rgba(201,35,50,.16)}
+    .primary:hover{filter:brightness(.94)}
+    .secondary{border-color:#dfe3e8;background:#fff;color:#343a42}
+    .secondary:hover{border-color:#c92332;color:#b51e2b}
+    .field label{color:#59616c}
+    .field input,.field select,.field textarea{background:#fff;border-color:#d9dee5;color:#17191d}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:#c92332;box-shadow:0 0 0 3px rgba(201,35,50,.10)}
+    .field input::placeholder,.field textarea::placeholder{color:#9aa1aa}
+    .chart-toolbar button,.pill{background:#f3f4f6;color:#59616c}
+    .chart-toolbar button.active{border-color:#c92332;color:#b51e2b;background:#fff0f1}
+    .message{background:#f4f5f7;border-color:#e1e4e8;color:#343a42}
+    .message.user{background:#fff0f1;border-color:#f0c7cc;color:#5e2028}
+    .message.ai{background:#f7f8fa}
+    .message strong{color:#b51e2b}
+    .chat-compose{border-color:#e8eaee}
+    .chat-compose textarea{background:#fff;border-color:#d9dee5;color:#17191d}
+    .quick-prompts button{border-color:#e1e4e8;background:#fff;color:#515a66}
+    .quick-prompts button:hover{border-color:#c92332;color:#b51e2b}
+    .risk-result{background:#fff7f7;border-color:#f0c7cc}
+    .risk-result .big{color:#b51e2b}
+    .notice{background:#fff5f5;border-color:#f0c7cc;color:#8e2630}
+    .notice.blue{background:#f1f6fb;border-color:#d8e4f0;color:#315f91}
+    .setting-note{color:#68717d}
+    .toast{background:#24282e;border-color:#424a54;color:#fff}
+    .footer{color:#7c858f}.footer strong{color:#b51e2b}
+    .chart-foot{color:#68717d}
+    .empty{color:#68717d}
+    .panel-body{color:#343a42}
+    .nav button:focus-visible,button:focus-visible{outline:2px solid #c92332;outline-offset:2px}
+    @media(max-width:720px){
+      .sidebar{background:#fff;box-shadow:0 12px 34px rgba(24,30,38,.16)}
+      .topbar{background:rgba(255,255,255,.96)}
+    }
+
+
+    /* Animated Empire chat studio — restrained motion, tuned for mobile */
+    .chat-panel{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,#fff 0%,#fffafa 55%,#fff 100%)}
+    .chat-panel:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.72;background:radial-gradient(circle at 12% 18%,rgba(201,35,50,.10),transparent 28%),radial-gradient(circle at 88% 72%,rgba(201,35,50,.075),transparent 30%),linear-gradient(rgba(201,35,50,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(201,35,50,.035) 1px,transparent 1px);background-size:auto,auto,34px 34px,34px 34px;animation:empireGridDrift 24s linear infinite}
+    .chat-panel:after{content:"";position:absolute;z-index:-1;pointer-events:none;width:240px;height:240px;border-radius:50%;right:-115px;top:18%;background:radial-gradient(circle,rgba(201,35,50,.13),rgba(201,35,50,0) 68%);filter:blur(8px);animation:empireGlow 9s ease-in-out infinite alternate}
+    .chat-panel>.panel-head,.chat-panel>.chat-messages,.chat-panel>.quick-prompts,.chat-panel>.chat-compose{position:relative}
+    .chat-messages{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.68));scrollbar-width:thin;scrollbar-color:#e6b7bc transparent}
+    .message{position:relative;box-shadow:0 5px 18px rgba(25,30,38,.045);animation:messageArrive .42s cubic-bezier(.2,.75,.25,1) both;backdrop-filter:blur(7px)}
+    .message.ai{background:rgba(255,255,255,.88);border-color:#e7e1e2;border-radius:4px 16px 16px 16px}
+    .message.user{background:linear-gradient(135deg,#c92332,#a91d2a);border-color:#b51e2b;color:#fff;border-radius:16px 4px 16px 16px;box-shadow:0 8px 20px rgba(201,35,50,.16)}
+    .message.user strong{color:#fff}
+    .chat-compose{background:rgba(255,255,255,.88);backdrop-filter:blur(12px)}
+    .chat-compose textarea{border-radius:13px;box-shadow:inset 0 1px 2px rgba(20,25,30,.035);transition:border-color .2s,box-shadow .2s}
+    .chat-compose textarea:focus{outline:none;border-color:#c92332;box-shadow:0 0 0 3px rgba(201,35,50,.09)}
+    .chat-compose .primary{border-radius:12px;transition:transform .2s,box-shadow .2s}
+    .chat-compose .primary:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(201,35,50,.22)}
+    .quick-prompts button{transition:transform .2s,border-color .2s,background .2s}
+    .quick-prompts button:hover{transform:translateY(-2px);background:#fff7f7}
+    .typing-indicator{align-self:flex-start;display:flex;align-items:center;gap:6px;padding:13px 15px;background:rgba(255,255,255,.92);border:1px solid #e7e1e2;border-radius:4px 16px 16px 16px;box-shadow:0 5px 18px rgba(25,30,38,.045);animation:messageArrive .3s ease both}
+    .typing-indicator span{width:6px;height:6px;border-radius:50%;background:#c92332;animation:typingPulse 1.1s ease-in-out infinite}
+    .typing-indicator span:nth-child(2){animation-delay:.16s}.typing-indicator span:nth-child(3){animation-delay:.32s}
+    @keyframes empireGridDrift{from{background-position:0 0,0 0,0 0,0 0}to{background-position:0 0,0 0,34px 34px,34px 34px}}
+    @keyframes empireGlow{from{transform:translate3d(0,-12px,0) scale(.9);opacity:.55}to{transform:translate3d(-30px,24px,0) scale(1.15);opacity:1}}
+    @keyframes messageArrive{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes typingPulse{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1}}
+    @media(prefers-reduced-motion:reduce){.chat-panel:before,.chat-panel:after,.message,.typing-indicator span{animation:none!important}.message{opacity:1;transform:none}}
+    @media(max-width:720px){.chat-panel:before{background-size:auto,auto,28px 28px,28px 28px}.chat-messages{background:rgba(255,255,255,.40)}}
+
   </style>
 </head>
 <body>
 <div class="app">
   <aside class="sidebar" id="sidebar">
-    <div class="brand"><div class="brand-mark">E</div><div><div class="brand-name">EMPIRE ASSISTANT</div><div class="brand-sub">POWERED BY EMPIRE TRADE MARKETS</div></div></div>
+    <div class="brand"><img class="brand-mark" src="./assets/apple-touch-icon.png" alt="Empire Trade Markets logo"><div><div class="brand-name">EMPIRE ASSISTANT</div><div class="brand-sub">POWERED BY EMPIRE TRADE MARKETS</div></div></div>
     <div><div class="nav-label">Workspace</div><nav class="nav" id="mainNav">
       <button class="active" data-page="overview"><span class="nav-icon">◫</span>Overview</button><button data-page="markets"><span class="nav-icon">⌁</span>Markets</button><button data-page="assistant"><span class="nav-icon">✧</span>AI Assistant</button><button data-page="risk"><span class="nav-icon">◈</span>Risk calculator</button><button data-page="journal"><span class="nav-icon">▤</span>Trade journal</button>
     </nav></div>
@@ -64,8 +169,8 @@ function backendReady(){return /^https:\/\/[\w.-]+\.supabase\.co\/?$/.test((sett
 async function api(action,payload={}){if(!backendReady())throw Error('Connect Supabase in Settings first.');const base=settings.url.replace(/\/$/,'');const res=await fetch(base+'/functions/v1/empire-api',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+settings.anon,'apikey':settings.anon},body:JSON.stringify({action,...payload})});let data={};try{data=await res.json()}catch{}if(!res.ok)throw Error(data.error||`Backend request failed (${res.status})`);return data}
 function showPage(name){$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));$$('#mainNav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('#crumbPage').textContent=({overview:'Overview',markets:'Markets',assistant:'AI Assistant',risk:'Risk calculator',journal:'Trade journal',settings:'Settings'})[name]||name;$('#sidebar').classList.remove('open');if(name==='journal')renderJournal();if(name==='markets')renderMarkets();if(name==='overview')setTimeout(drawChart,50);if(name==='settings')fillSettings()}
 $$('#mainNav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.goto)));$('#settingsBtn').onclick=()=>showPage('settings');$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
-function drawFallback(){const c=$('#chartCanvas'),wrap=$('#chartWrap');if(!c||!wrap)return;const w=wrap.clientWidth,h=wrap.clientHeight,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,w,h);const data=Array.from({length:52},(_,i)=>1.084+Math.sin(i*.34)*.0017+Math.sin(i*.09)*.002+i*.000025);const min=Math.min(...data)-.001,max=Math.max(...data)+.001;const y=v=>h-22-(v-min)/(max-min)*(h-45);x.strokeStyle='#1e3247';x.lineWidth=1;for(let i=0;i<5;i++){let yy=18+i*(h-40)/4;x.beginPath();x.moveTo(0,yy);x.lineTo(w,yy);x.stroke()}x.beginPath();data.forEach((v,i)=>{const xx=8+i*(w-35)/(data.length-1);i?x.lineTo(xx,y(v)):x.moveTo(xx,y(v))});x.strokeStyle='#d7ae62';x.lineWidth=2;x.stroke();x.lineTo(w-27,h-18);x.lineTo(8,h-18);x.closePath();const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#d7ae6230');g.addColorStop(1,'#d7ae6200');x.fillStyle=g;x.fill();x.fillStyle='#8294aa';x.font='10px DM Mono';x.fillText('SAMPLE DATA',10,14);x.fillText(fmt(data.at(-1),5),w-75,y(data.at(-1))-9)}
-function drawChart(){const wrap=$('#chartWrap');if(!wrap)return;$('#chartSymbolTitle').textContent=currentSymbol;$('#chartFootLeft').textContent=currentSymbol+' · '+(quotes[currentSymbol]?.source==='LIVE'?'Live provider quote':'Sample market data');$('#chartMeta').textContent=quotes[currentSymbol]?.source==='LIVE'?'Live quote connected · Chart candles loading':'Illustrative sample candles · Connect live data in Settings';if(!window.LightweightCharts){drawFallback();return}try{if(chart){chart.remove();chart=null}chart=LightweightCharts.createChart(wrap,{width:wrap.clientWidth,height:wrap.clientHeight,layout:{background:{color:'#0c1a2a'},textColor:'#8294aa',fontFamily:'DM Mono'},grid:{vertLines:{color:'#172a3e'},horzLines:{color:'#172a3e'}},rightPriceScale:{borderColor:'#263b50'},timeScale:{borderColor:'#263b50',timeVisible:true},crosshair:{mode:1}});candleSeries=chart.addCandlestickSeries({upColor:'#32c48d',downColor:'#ef6b75',borderUpColor:'#32c48d',borderDownColor:'#ef6b75',wickUpColor:'#32c48d',wickDownColor:'#ef6b75'});let now=Math.floor(Date.now()/1000),step=timeframe==='15min'?900:timeframe==='4h'?14400:timeframe==='1day'?86400:3600;let p=defaults.find(x=>x[0]===currentSymbol)?.[2]||1.08;let bars=[];for(let i=65;i>=0;i--){let base=p+Math.sin(i*.31)*p*.0014+Math.sin(i*.08)*p*.002;let o=base+(Math.sin(i*1.8)*p*.00035),cl=base+(Math.cos(i*1.2)*p*.0004),hi=Math.max(o,cl)+p*.00025,lo=Math.min(o,cl)-p*.00025;bars.push({time:now-i*step-(now%step),open:o,high:hi,low:lo,close:cl})}candleSeries.setData(bars);chart.timeScale().fitContent();if(backendReady()){api('candles',{symbol:currentSymbol,interval:timeframe}).then(r=>{if(r.candles?.length&&candleSeries){candleSeries.setData(r.candles);chart.timeScale().fitContent();$('#chartMeta').textContent='Live provider candles · '+r.interval;$('#chartFootLeft').textContent=currentSymbol+' · Live market data'}}).catch(()=>{});}new ResizeObserver(()=>chart&&chart.applyOptions({width:wrap.clientWidth})).observe(wrap)}catch(e){drawFallback()}}
+function drawFallback(){const c=$('#chartCanvas'),wrap=$('#chartWrap');if(!c||!wrap)return;const w=wrap.clientWidth,h=wrap.clientHeight,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,w,h);const data=Array.from({length:52},(_,i)=>1.084+Math.sin(i*.34)*.0017+Math.sin(i*.09)*.002+i*.000025);const min=Math.min(...data)-.001,max=Math.max(...data)+.001;const y=v=>h-22-(v-min)/(max-min)*(h-45);x.strokeStyle='#e6e9ee';x.lineWidth=1;for(let i=0;i<5;i++){let yy=18+i*(h-40)/4;x.beginPath();x.moveTo(0,yy);x.lineTo(w,yy);x.stroke()}x.beginPath();data.forEach((v,i)=>{const xx=8+i*(w-35)/(data.length-1);i?x.lineTo(xx,y(v)):x.moveTo(xx,y(v))});x.strokeStyle='#c92332';x.lineWidth=2;x.stroke();x.lineTo(w-27,h-18);x.lineTo(8,h-18);x.closePath();const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#c9233228');g.addColorStop(1,'#c9233200');x.fillStyle=g;x.fill();x.fillStyle='#667085';x.font='10px DM Mono';x.fillText('SAMPLE DATA',10,14);x.fillText(fmt(data.at(-1),5),w-75,y(data.at(-1))-9)}
+function drawChart(){const wrap=$('#chartWrap');if(!wrap)return;$('#chartSymbolTitle').textContent=currentSymbol;$('#chartFootLeft').textContent=currentSymbol+' · '+(quotes[currentSymbol]?.source==='LIVE'?'Live provider quote':'Sample market data');$('#chartMeta').textContent=quotes[currentSymbol]?.source==='LIVE'?'Live quote connected · Chart candles loading':'Illustrative sample candles · Connect live data in Settings';if(!window.LightweightCharts){drawFallback();return}try{if(chart){chart.remove();chart=null}chart=LightweightCharts.createChart(wrap,{width:wrap.clientWidth,height:wrap.clientHeight,layout:{background:{color:'#ffffff'},textColor:'#667085',fontFamily:'DM Mono'},grid:{vertLines:{color:'#e8ebef'},horzLines:{color:'#e8ebef'}},rightPriceScale:{borderColor:'#d9dee5'},timeScale:{borderColor:'#d9dee5',timeVisible:true},crosshair:{mode:1}});candleSeries=chart.addCandlestickSeries({upColor:'#32c48d',downColor:'#ef6b75',borderUpColor:'#32c48d',borderDownColor:'#ef6b75',wickUpColor:'#32c48d',wickDownColor:'#ef6b75'});let now=Math.floor(Date.now()/1000),step=timeframe==='15min'?900:timeframe==='4h'?14400:timeframe==='1day'?86400:3600;let p=defaults.find(x=>x[0]===currentSymbol)?.[2]||1.08;let bars=[];for(let i=65;i>=0;i--){let base=p+Math.sin(i*.31)*p*.0014+Math.sin(i*.08)*p*.002;let o=base+(Math.sin(i*1.8)*p*.00035),cl=base+(Math.cos(i*1.2)*p*.0004),hi=Math.max(o,cl)+p*.00025,lo=Math.min(o,cl)-p*.00025;bars.push({time:now-i*step-(now%step),open:o,high:hi,low:lo,close:cl})}candleSeries.setData(bars);chart.timeScale().fitContent();if(backendReady()){api('candles',{symbol:currentSymbol,interval:timeframe}).then(r=>{if(r.candles?.length&&candleSeries){candleSeries.setData(r.candles);chart.timeScale().fitContent();$('#chartMeta').textContent='Live provider candles · '+r.interval;$('#chartFootLeft').textContent=currentSymbol+' · Live market data'}}).catch(()=>{});}new ResizeObserver(()=>chart&&chart.applyOptions({width:wrap.clientWidth})).observe(wrap)}catch(e){drawFallback()}}
 $('#timeframes').addEventListener('click',e=>{const b=e.target.closest('button[data-tf]');if(!b)return;timeframe=b.dataset.tf;$$('#timeframes button').forEach(x=>x.classList.toggle('active',x===b));drawChart()});
 function renderWatch(){const el=$('#overviewWatch');el.innerHTML=watch.slice(0,7).map(s=>{const q=quoteFor(s),p=q.price,chg=q.change;return `<div class="watch-row"><div class="symbol">${s}<small>${(defaults.find(x=>x[0]===s)||[])[1]||'Instrument'}</small></div><div class="price">${fmt(p,s.includes('JPY')?3:5)}</div><div class="change ${chg>=0?'positive':'negative'}">${chg>=0?'+':''}${Number(chg).toFixed(2)}%</div></div>`}).join('')||'<div class="empty">Add instruments in Markets.</div>';$('#statSymbols').textContent=watch.length}
 function renderMarkets(){const tb=$('#marketsTable');tb.innerHTML=watch.map(s=>{const q=quoteFor(s),up=q.change>=0;return `<tr><td><strong>${s}</strong><div class="muted" style="font-size:10px;margin-top:3px">${(defaults.find(x=>x[0]===s)||[])[1]||'Instrument'}</div></td><td style="font-family:'DM Mono'">${fmt(q.price,s.includes('JPY')?3:5)}</td><td class="${up?'positive':'negative'}">${up?'+':''}${Number(q.change).toFixed(2)}%</td><td><span class="tag ${up?'':'red'}">${up?'Positive':'Negative'} session</span></td><td><span class="tag ${q.source==='LIVE'?'':'gold'}">${q.source==='LIVE'?'LIVE':'SAMPLE'}</span></td><td><button class="action-btn" data-chart="${s}">Chart</button> <button class="action-btn" data-remove="${s}">×</button></td></tr>`}).join('');$('#marketDataLabel').textContent=Object.values(quotes).some(q=>q.source==='LIVE')?'Provider quotes loaded where available':'Sample data — not executable prices';tb.querySelectorAll('[data-chart]').forEach(b=>b.onclick=()=>{currentSymbol=b.dataset.chart;showPage('overview');drawChart()});tb.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{watch=watch.filter(s=>s!==b.dataset.remove);save(KEYS.watch,watch);renderMarkets();renderWatch()})}
@@ -88,7 +193,7 @@ $('#tradeDate').value=new Date().toISOString().slice(0,10);$('#journalForm').ons
 $('#exportJournal').onclick=async()=>{const rows=await dbAll();if(!rows.length){toast('No journal records to export');return}const cols=['date','pair','side','entry','exit','result','notes'];const csv=[cols.join(','),...rows.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');download('empire-assistant-journal.csv',csv,'text/csv')};function download(name,data,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
 $('#calculateRisk').onclick=()=>{const bal=Number($('#riskBalance').value),risk=Number($('#riskPercent').value),pair=$('#riskPair').value;let pips=Number($('#riskPips').value),entry=Number($('#riskEntry').value),stop=Number($('#riskStop').value);if(entry>0&&stop>0)pips=Math.abs(entry-stop)/(pair.includes('JPY')?.01:.0001);if(!(bal>0&&risk>0&&risk<=5&&pips>0)){toast('Enter valid balance, risk (up to 5%) and stop distance');return}if(!['EUR/USD','GBP/USD','AUD/USD','NZD/USD'].includes(pair)){ $('#riskOutput').innerHTML='<div class="notice">Precise pip value for '+pair+' requires a current conversion quote and broker contract specification. This calculator will not guess the value. Select EUR/USD, GBP/USD, AUD/USD or NZD/USD with a USD account for this estimate.</div>';return}const cash=bal*risk/100,lot=cash/(pips*10);$('#riskOutput').innerHTML=`<div class="muted" style="font-size:11px">Maximum planned loss at stop</div><div class="big" style="font:700 28px Manrope;color:var(--gold2);margin:6px 0">${money(cash)}</div><div class="grid two-col" style="margin-top:16px"><div><div class="muted" style="font-size:10px">Estimated standard lots</div><div style="font:700 20px Manrope;margin-top:5px">${lot.toFixed(3)}</div></div><div><div class="muted" style="font-size:10px">Estimated units</div><div style="font:700 20px Manrope;margin-top:5px">${Math.round(lot*100000).toLocaleString()}</div></div></div><div class="setting-note" style="margin-top:14px">Assumption: USD account, USD-quoted major FX pair, standard lot = 100,000 units, pip value ≈ $10 per standard lot. Excludes spread, commission, slippage and broker-specific contract rules. Confirm with your broker.</div>`};$('#resetRisk').onclick=()=>{$('#riskBalance').value=1000;$('#riskPercent').value=1;$('#riskPips').value=20;$('#riskEntry').value='';$('#riskStop').value='';$('#riskOutput').innerHTML='<div class="empty">Enter your account and stop distance, then calculate your estimated position size.</div>'};
 function addMessage(text,who){const el=document.createElement('div');el.className='message '+who;el.textContent=text;$('#chatMessages').append(el);$('#chatMessages').scrollTop=$('#chatMessages').scrollHeight}
-async function sendChat(text){if(chatBusy)return;chatBusy=true;$('#sendBtn').disabled=true;addMessage(text,'user');$('#chatInput').value='';const symbol=$('#aiSymbol').value,tf=$('#aiTimeframe').value,focus=$('#aiFocus').value;try{if(!backendReady())throw Error('');const prior=$$('#chatMessages .message').slice(-8).map(m=>({role:m.classList.contains('user')?'user':'assistant',content:m.textContent}));const r=await api('assistant',{messages:prior,context:{symbol,timeframe:tf,focus}});addMessage(r.reply||'No response returned.','ai')}catch(e){const local=`I’m currently in local guidance mode because the AI backend is not connected.\n\nFor ${symbol} on the ${tf} timeframe, focused on ${focus.toLowerCase()}, start by checking: (1) higher-timeframe direction, (2) current swing highs/lows and key levels, (3) whether price has confirmed a break or only swept liquidity, (4) the invalidation level, and (5) whether the potential reward justifies the risk.\n\nI do not have verified live chart data in this conversation, so I will not invent current prices or trade signals. Connect Supabase and configure GEMINI_API_KEY to enable model responses.`;addMessage(local,'ai')}finally{chatBusy=false;$('#sendBtn').disabled=false}}
+async function sendChat(text){if(chatBusy)return;chatBusy=true;$('#sendBtn').disabled=true;addMessage(text,'user');$('#chatInput').value='';const typing=document.createElement('div');typing.className='typing-indicator';typing.setAttribute('aria-label','Empire Assistant is thinking');typing.innerHTML='<span></span><span></span><span></span>';$('#chatMessages').append(typing);$('#chatMessages').scrollTop=$('#chatMessages').scrollHeight;const symbol=$('#aiSymbol').value,tf=$('#aiTimeframe').value,focus=$('#aiFocus').value;try{if(!backendReady())throw Error('');const prior=$$('#chatMessages .message').slice(-8).map(m=>({role:m.classList.contains('user')?'user':'assistant',content:m.textContent}));const r=await api('assistant',{messages:prior,context:{symbol,timeframe:tf,focus}});addMessage(r.reply||'No response returned.','ai')}catch(e){const local=`I’m currently in local guidance mode because the AI backend is not connected.\n\nFor ${symbol} on the ${tf} timeframe, focused on ${focus.toLowerCase()}, start by checking: (1) higher-timeframe direction, (2) current swing highs/lows and key levels, (3) whether price has confirmed a break or only swept liquidity, (4) the invalidation level, and (5) whether the potential reward justifies the risk.\n\nI do not have verified live chart data in this conversation, so I will not invent current prices or trade signals. Connect Supabase and configure GEMINI_API_KEY to enable model responses.`;addMessage(local,'ai')}finally{typing.remove();chatBusy=false;$('#sendBtn').disabled=false}}
 $('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(v)sendChat(v)};$$('[data-prompt]').forEach(b=>b.onclick=()=>sendChat(b.dataset.prompt));$('#clearChat').onclick=()=>{$('#chatMessages').innerHTML='<div class="message ai">Conversation cleared. What would you like to research?</div>'};
 $$('#checklist input').forEach((c,i)=>{c.checked=!!(JSON.parse(localStorage.getItem(KEYS.checks)||'[]')[i]);c.addEventListener('change',()=>{const a=$$('#checklist input').map(x=>x.checked);save(KEYS.checks,a)})});
 $('#todayLabel').textContent=new Intl.DateTimeFormat('en',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(new Date()).toUpperCase();
