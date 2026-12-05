@@ -1,11 +1,18 @@
 {
-  "name": "Empire Assistant — Empire Trade Markets",
+  "name": "Empire Assistant \u2014 Empire Trade Markets",
   "short_name": "Empire Assistant",
-  "description": "Market research and manual trading workspace powered by Empire Trade Markets.",
+  "description": "Forex mentorship, chart education and manual trading research powered by Empire Trade Markets.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#07111e",
-  "theme_color": "#081321",
-  "icons": [{"src":"./assets/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "background_color": "#f4f5f7",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
