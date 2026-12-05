@@ -1,1 +1,2 @@
-
+[functions.empire-api]
+verify_jwt = false
