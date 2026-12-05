@@ -1,0 +1,11 @@
+{
+  "name": "Empire Assistant — Empire Trade Markets",
+  "short_name": "Empire Assistant",
+  "description": "Market research and manual trading workspace powered by Empire Trade Markets.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07111e",
+  "theme_color": "#081321",
+  "icons": [{"src":"./assets/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
